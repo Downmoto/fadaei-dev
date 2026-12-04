@@ -17,38 +17,27 @@ interface MlProject {
 export const projects: Project[] = [
   {
     slug: 'ethos',
-    title: 'Ethos - AI agent runtime',
+    title: 'Ethos · Local agent automation harness',
     description:
-      'An actively developed Python runtime connecting language models to tools through a CLI and authenticated REST API.',
+      'A Rust-based Linux service and CLI laying the groundwork for local agent automation and workflows.',
     links: ['https://github.com/Downmoto/ethos'],
     content: `
 <section>
   <p>
-    Ethos is a Python runtime I’m developing to provide a shared foundation for AI agents. It brings model
-    integration, persistent sessions, tools, and configurable personas together around workspace-scoped
-    context. The runtime connects to OpenAI, Google, and Ollama models, with a command-line interface and an
-    authenticated REST API built on FastAPI.
+    Ethos is an automation harness for agents that I’m rebuilding in Rust. Version 0.1.0 focuses on running
+    and managing a local instance: the CLI can initialize it, check its status, validate configuration, and
+    request a graceful shutdown.
   </p>
 
   <p>
-    The architecture separates agent execution and application state from the interfaces that use them. Both
-    the CLI and API operate through the same service layer, while capabilities contribute tools and
-    instructions through a common interface. This keeps behaviour consistent and allows the runtime to grow
-    without coupling its core logic to individual clients or tools.
+    I wanted the service to distinguish a clean shutdown from an interrupted run. It records run state in
+    SQLite and marks a run clean only after shutdown is confirmed. If the process exits unexpectedly, that
+    record tells the next run to attempt recovery before reporting itself ready.
   </p>
 
   <p>
-    A central focus is controlled, recoverable execution. Agents can inspect project files, request approval
-    for changes, and run approved commands within a native sandbox. Durable approval records and explicit
-    recovery for interrupted actions help prevent accidental replay, making permissions and failure handling
-    part of the runtime itself.
-  </p>
-
-  <p>
-    Ethos also includes an evaluation harness that exercises models against task-completion and security
-    scenarios using the real agent runtime. Reports track pass rates, tool usage, latency, and token consumption
-    to support evidence-based model comparisons. The project is currently in alpha, with ongoing work on the
-    core runtime and a longer-term direction towards workflows and orchestration.
+    An earlier Python prototype explored model integrations, tool execution, and a FastAPI interface. Those
+    features are separate from the current Rust release.
   </p>
 </section>
     `
